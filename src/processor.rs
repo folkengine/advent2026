@@ -20,7 +20,37 @@ impl Processor {
     pub fn top_x(&self, x: usize) -> Vec<Container> {
         let mut sorted: Vec<_> = self.0.iter().collect();
         sorted.sort_by_key(|(_, count)| *count);
-        sorted.into_iter().rev().take(x).map(|(container, _)| *container).collect()
+        sorted
+            .into_iter()
+            .rev()
+            .take(x)
+            .map(|(container, _)| *container)
+            .collect()
+    }
+
+    #[must_use]
+    pub fn top_x_times(&self, x: usize) -> usize {
+        let top_x = self.top_x(x);
+        let container: Container = top_x.into_iter().product();
+        container.id
+    }
+
+    #[must_use]
+    pub fn bottom_x(&self, x: usize) -> Vec<Container> {
+        let mut sorted: Vec<_> = self.0.iter().collect();
+        sorted.sort_by_key(|(_, count)| *count);
+        sorted
+            .into_iter()
+            .take(x)
+            .map(|(container, _)| *container)
+            .collect()
+    }
+
+    #[must_use]
+    pub fn bottom_x_times(&self, x: usize) -> usize {
+        let top_x = self.bottom_x(x);
+        let container: Container = top_x.into_iter().product();
+        container.id
     }
 }
 
@@ -89,5 +119,16 @@ mod processor_tests {
 
         assert_eq!(top_x.len(), 1);
         assert_eq!(top_x, vec![Container::from(1)]);
+    }
+
+    #[test]
+    fn top_x_times() {
+        let containers = [2, 3, 4];
+        let containers_slice: &[usize] = &containers;
+        let processor = Processor::from(containers_slice);
+
+        let times = processor.top_x_times(3);
+
+        assert_eq!(times, 24);
     }
 }
