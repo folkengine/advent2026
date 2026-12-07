@@ -4,3 +4,5 @@
 
 pub mod container;
 pub mod processor;
+pub mod robot;
+pub mod waypoint;
